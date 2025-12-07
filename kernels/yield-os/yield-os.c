@@ -2,12 +2,14 @@
 #include <klib-macros.h>
 
 #define STACK_SIZE (4096 * 8)
+//联合体
 typedef union {
   uint8_t stack[STACK_SIZE];
   struct { Context *cp; };
 } PCB;
 static PCB pcb[2], pcb_boot, *current = &pcb_boot;
 
+//内核线程(kernel thread).  
 static void f(void *arg) {
   while (1) {
     putch("?AB"[(uintptr_t)arg > 2 ? 0 : (uintptr_t)arg]);

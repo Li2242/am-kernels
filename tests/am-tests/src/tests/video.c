@@ -16,6 +16,7 @@ static int used[N][N];
 static uint32_t color_buf[32 * 32];
 
 void redraw() {
+	//读的是初始化的数据
   int w = io_read(AM_GPU_CONFIG).width / N;
   int h = io_read(AM_GPU_CONFIG).height / N;
   int block_size = w * h;
@@ -27,9 +28,11 @@ void redraw() {
       for (k = 0; k < block_size; k ++) {
         color_buf[k] = canvas[y][x];
       }
+	  //写的是缓冲区的数据
       io_write(AM_GPU_FBDRAW, x * w, y * h, color_buf, w, h, false);
     }
   }
+  //刷新显示
   io_write(AM_GPU_FBDRAW, 0, 0, NULL, 0, 0, true);
 }
 
